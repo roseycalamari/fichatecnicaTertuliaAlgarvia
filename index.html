@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tertúlia Algarvia - Ficha Técnica</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script defer src="assets/js/app.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Tertúlia Algarvia</h1>
+        <p>Ficha Técnica</p>
+      </header>
+
+      <section class="card">
+        <form id="ficha-form" novalidate>
+          <div class="top-fields">
+            <label for="data" class="field">
+              <span>Data</span>
+              <input type="date" id="data" name="data" />
+            </label>
+
+            <label for="nomeReceita" class="field field-wide">
+              <span>Nome da receita</span>
+              <input
+                type="text"
+                id="nomeReceita"
+                name="nomeReceita"
+                placeholder="Ex.: Cataplana de Marisco"
+              />
+            </label>
+          </div>
+
+          <div class="ingredientes-section">
+            <div class="section-head">
+              <h2>Ingredientes</h2>
+              <button type="button" id="add-row" class="btn btn-secondary">
+                + Adicionar linha
+              </button>
+            </div>
+
+            <table class="ingredientes-table" aria-label="Tabela de ingredientes">
+              <thead>
+                <tr>
+                  <th scope="col">Ingrediente</th>
+                  <th scope="col">Quantidade (gramas ou litros)</th>
+                  <th scope="col" class="actions-col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="ingredientes-body"></tbody>
+            </table>
+          </div>
+
+          <div class="passos-section">
+            <div class="section-head">
+              <h2>Preparação</h2>
+              <button type="button" id="add-passo" class="btn btn-secondary">
+                + Adicionar passo
+              </button>
+            </div>
+
+            <div id="passos-body" class="passos-body" aria-label="Campos de preparação por passo"></div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="download-pdf" class="btn btn-primary">
+              Descarregar PDF
+            </button>
+            <button type="reset" id="reset-form" class="btn btn-ghost">
+              Limpar ficha
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
